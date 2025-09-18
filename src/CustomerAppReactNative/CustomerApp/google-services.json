@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "568654914489",
+    "project_id": "grabclone-df519",
+    "storage_bucket": "grabclone-df519.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:568654914489:android:5db8d6e2b48e1bc9fa8c68",
+        "android_client_info": {
+          "package_name": "dev.ktpm.grabclone"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "568654914489-pdo53csshg2g9iebtk8eskkiqqgdbmt3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmtveCVCBjLf4hRBNCzlJm0EpmjQkwRk8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "568654914489-pdo53csshg2g9iebtk8eskkiqqgdbmt3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

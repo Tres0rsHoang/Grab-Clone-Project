@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "889634660702",
+    "project_id": "driverapp-395903",
+    "storage_bucket": "driverapp-395903.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:889634660702:android:55678323d94a7bcd59afcf",
+        "android_client_info": {
+          "package_name": "app.driver.src"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "889634660702-ludbegjiaf5hrjcgokbuvmp3hki4cc2g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWonObPTDW5wWk4vsF-gN7Fr2VkoSccpQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "889634660702-ludbegjiaf5hrjcgokbuvmp3hki4cc2g.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "889634660702-8kpqbji0n1p7dd2mhgqsmd37hdrnl3rj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.driver.src"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

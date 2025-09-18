@@ -1,0 +1,84 @@
+os: linux
+dist: jammy
+language: csharp
+mono: none
+
+jobs:
+  include:
+    - name: "Test backend and build if test success"
+      if: type == pull_request
+      addons:
+        ssh_known_hosts: $SERVER_IP_ADDRESS
+      env:
+        - IMAGE_REGISTRY=registry.digitalocean.com/somesandwich-fishtank
+        - BE_IMAGE_NAME=somesandwich-booking-web
+      before_install:
+        - chmod -R a+x ci
+        - ./ci/path-change.sh ./src/BE ; RETURN_CODE=$? ; if [ $RETURN_CODE -eq 137 ]; then travis_terminate 0; elif [ $RETURN_CODE -ne 0 ]; then travis_terminate $RETURN_CODE; fi
+      install:
+        - export DOTNET_CLI_TELEMETRY_OPTOUT=1
+        - sudo snap install doctl
+      script:
+        - ./ci/backend-test.sh ./src/BE/.
+
+    - name: "Build and deploy backend"
+      if: branch == main OR branch == develop
+      addons:
+        ssh_known_hosts: $SERVER_IP_ADDRESS
+      env:
+        - IMAGE_REGISTRY=registry.digitalocean.com/somesandwich-fishtank
+        - BE_IMAGE_NAME=somesandwich-booking-web
+      before_install:
+        - chmod -R a+x ci
+        - ./ci/path-change.sh ./src/BE ; RETURN_CODE=$? ; if [ $RETURN_CODE -eq 137 ]; then travis_terminate 0; elif [ $RETURN_CODE -ne 0 ]; then travis_terminate $RETURN_CODE; fi
+      install:
+        - export DOTNET_CLI_TELEMETRY_OPTOUT=1
+        - sudo snap install doctl
+      script:
+        - ./ci/backend-test.sh ./src/BE/.
+      after_success:
+        - ./ci/backend-build.sh ./src/BE/.
+      before_deploy:
+        - openssl aes-256-cbc -K $encrypted_8f339a5eb667_key -iv $encrypted_8f339a5eb667_iv -in artifacts/deploy_rsa.enc -out artifacts/deploy_rsa -d
+        - chmod 600 artifacts/deploy_rsa
+        - eval "$(ssh-agent -s)"
+      deploy:
+        - provider: script
+          skip_cleanup: true
+          script: bash ./ci/backend-deploy-develop.sh
+          on:
+            branch: develop
+
+    - name: "Test call center web and build if success test success"
+      if: branch == main OR branch == develop OR type == pull_request
+      language: node_js
+      node_js:
+        - 16
+      cache: npm
+      before_install:
+        - chmod -R a+x ci
+        - ./ci/path-change.sh ./src/call-center-web ; RETURN_CODE=$? ; if [ $RETURN_CODE -eq 137 ]; then travis_terminate 0; elif [ $RETURN_CODE -ne 0 ]; then travis_terminate $RETURN_CODE; fi
+      install:
+        - cd src/call-center-web && npm install
+      script:
+        - npm test
+      after_success:
+        - npm run build
+        - cd ../..
+      before_deploy:
+        - openssl aes-256-cbc -K $encrypted_8f339a5eb667_key -iv $encrypted_8f339a5eb667_iv -in artifacts/deploy_rsa.enc -out artifacts/deploy_rsa -d
+        - chmod 600 artifacts/deploy_rsa
+        - eval "$(ssh-agent -s)"
+        - ls
+      deploy:
+        - provider: script
+          skip_cleanup: true
+          script: scp -i artifacts/deploy_rsa -o StrictHostKeyChecking=no -r src/call-center-web/build/* ${SERVER_USER}@${SERVER_IP_ADDRESS}:/var/www/html
+          on:
+            branch: develop
+
+notifications:
+  email:
+    - hieucckha@gmail.com
+  slack:
+    - somesandwich:HKLj98G1WWGDHLjL3iS2WPtl

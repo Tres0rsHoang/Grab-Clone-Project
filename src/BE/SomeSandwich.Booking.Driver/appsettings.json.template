@@ -1,0 +1,16 @@
+{
+  "ConnectionStrings": {
+    "AppDatabase": "Server={{$.db_host}};Database={{$.db_name}};Uid={{$.db_user}};Pwd={{$.db_password}};",
+    "RabbitMq": "{{$.rabbitmq}}"
+  },
+  "Jwt": {
+    "SecretKey": "{{$.jwt_secret_key}}",
+    "Issuer": "{{$.jwt_issuer}}"
+  },
+  "ApiKey": {
+    "GoogleMap": "{{$.api_key_google_map}}",
+    "FCM": "{{$.api_key_fcm}}",
+    "Weather": "{{$.api_key_weather}}",
+    "Firebase": "{{$.api_key_firebase}}"
+  }
+}

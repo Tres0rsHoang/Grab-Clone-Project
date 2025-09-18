@@ -1,0 +1,97 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{20D90B0F-7F00-4934-8CFE-5E71EF1AA26F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{7EC52C1C-C214-4A2E-8761-66D51A299746}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructures", "Infrastructures", "{55D7B14F-FE14-458E-B6DF-D51C4F802343}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domains", "Domains", "{73A7A125-C34F-429F-A4EE-1AAEEA304BA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Domain", "SomeSandwich.Booking.Domain\SomeSandwich.Booking.Domain.csproj", "{DAEFEE0A-E446-44A3-92E7-58401FB58CE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Infrastructure.Abstractions", "SomeSandwich.Booking.Infrastructure.Abstractions\SomeSandwich.Booking.Infrastructure.Abstractions.csproj", "{7373F4D3-9EC0-4749-A751-11CF4883DAF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.UseCases", "SomeSandwich.Booking.UseCases\SomeSandwich.Booking.UseCases.csproj", "{65090CB4-DEAE-4F9A-855D-A3D2374AA156}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.UseCases.Common", "SomeSandwich.Booking.UseCases.Common\SomeSandwich.Booking.UseCases.Common.csproj", "{D114EB40-6235-47B2-AE81-16E1D1792842}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Infrastructure.DataAccess", "SomeSandwich.Booking.Infrastructure.DataAccess\SomeSandwich.Booking.Infrastructure.DataAccess.csproj", "{FD7A2891-2834-4D51-82DE-582FF88D8569}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{9C7AE663-C54F-43F7-8D1A-A4AE84B877C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Web.Test", "SomeSandwich.Booking.Web.Test\SomeSandwich.Booking.Web.Test.csproj", "{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Infrastructure", "SomeSandwich.Booking.Infrastructure\SomeSandwich.Booking.Infrastructure.csproj", "{059E64D9-603C-4CFC-AD15-FF3E0595E84F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Driver", "SomeSandwich.Booking.Driver\SomeSandwich.Booking.Driver.csproj", "{A493F2CD-315D-4384-8E37-4DB94D524D14}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SomeSandwich.Booking.Customer", "SomeSandwich.Booking.Customer\SomeSandwich.Booking.Customer.csproj", "{52779872-1C20-4B53-9B9D-38A51913FED8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GithubAction", "GithubAction", "{377BF04B-6791-44CE-991C-A119BB651F64}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\.github\workflows\build-deploy-customer.yml = ..\..\.github\workflows\build-deploy-customer.yml
+		..\..\.github\workflows\build-deploy-driver.yml = ..\..\.github\workflows\build-deploy-driver.yml
+		..\..\.github\workflows\run-tests.yml = ..\..\.github\workflows\run-tests.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DAEFEE0A-E446-44A3-92E7-58401FB58CE8} = {73A7A125-C34F-429F-A4EE-1AAEEA304BA9}
+		{7373F4D3-9EC0-4749-A751-11CF4883DAF8} = {73A7A125-C34F-429F-A4EE-1AAEEA304BA9}
+		{65090CB4-DEAE-4F9A-855D-A3D2374AA156} = {73A7A125-C34F-429F-A4EE-1AAEEA304BA9}
+		{D114EB40-6235-47B2-AE81-16E1D1792842} = {73A7A125-C34F-429F-A4EE-1AAEEA304BA9}
+		{FD7A2891-2834-4D51-82DE-582FF88D8569} = {55D7B14F-FE14-458E-B6DF-D51C4F802343}
+		{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8} = {9C7AE663-C54F-43F7-8D1A-A4AE84B877C5}
+		{059E64D9-603C-4CFC-AD15-FF3E0595E84F} = {55D7B14F-FE14-458E-B6DF-D51C4F802343}
+		{A493F2CD-315D-4384-8E37-4DB94D524D14} = {20D90B0F-7F00-4934-8CFE-5E71EF1AA26F}
+		{52779872-1C20-4B53-9B9D-38A51913FED8} = {20D90B0F-7F00-4934-8CFE-5E71EF1AA26F}
+		{377BF04B-6791-44CE-991C-A119BB651F64} = {7EC52C1C-C214-4A2E-8761-66D51A299746}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DAEFEE0A-E446-44A3-92E7-58401FB58CE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAEFEE0A-E446-44A3-92E7-58401FB58CE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAEFEE0A-E446-44A3-92E7-58401FB58CE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAEFEE0A-E446-44A3-92E7-58401FB58CE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7373F4D3-9EC0-4749-A751-11CF4883DAF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7373F4D3-9EC0-4749-A751-11CF4883DAF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7373F4D3-9EC0-4749-A751-11CF4883DAF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7373F4D3-9EC0-4749-A751-11CF4883DAF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65090CB4-DEAE-4F9A-855D-A3D2374AA156}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65090CB4-DEAE-4F9A-855D-A3D2374AA156}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65090CB4-DEAE-4F9A-855D-A3D2374AA156}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65090CB4-DEAE-4F9A-855D-A3D2374AA156}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D114EB40-6235-47B2-AE81-16E1D1792842}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D114EB40-6235-47B2-AE81-16E1D1792842}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D114EB40-6235-47B2-AE81-16E1D1792842}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D114EB40-6235-47B2-AE81-16E1D1792842}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD7A2891-2834-4D51-82DE-582FF88D8569}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD7A2891-2834-4D51-82DE-582FF88D8569}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD7A2891-2834-4D51-82DE-582FF88D8569}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD7A2891-2834-4D51-82DE-582FF88D8569}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7262D5BA-159B-46EC-8ECC-148CB8F2F0A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{059E64D9-603C-4CFC-AD15-FF3E0595E84F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{059E64D9-603C-4CFC-AD15-FF3E0595E84F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{059E64D9-603C-4CFC-AD15-FF3E0595E84F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{059E64D9-603C-4CFC-AD15-FF3E0595E84F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A493F2CD-315D-4384-8E37-4DB94D524D14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A493F2CD-315D-4384-8E37-4DB94D524D14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A493F2CD-315D-4384-8E37-4DB94D524D14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A493F2CD-315D-4384-8E37-4DB94D524D14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52779872-1C20-4B53-9B9D-38A51913FED8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52779872-1C20-4B53-9B9D-38A51913FED8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52779872-1C20-4B53-9B9D-38A51913FED8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52779872-1C20-4B53-9B9D-38A51913FED8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
